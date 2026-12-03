@@ -1,6 +1,7 @@
 
-using UnityEngine;
 using TMPro;
+using tsyk5.MobileHapticFeedback;
+using UnityEngine;
 
 
 public class PlayerHP : MonoBehaviour
@@ -9,7 +10,7 @@ public class PlayerHP : MonoBehaviour
     public TextMeshProUGUI hitPointDisplay;
 
     [Header("Health logic")]
-    public int hitPoints = 3; //Variables handle player HP
+    public int hitPoints = 3; //Variables handle player HP (Scalable)
     public bool endState = false;
 
     void Start()
@@ -25,15 +26,23 @@ public class PlayerHP : MonoBehaviour
     {
         hitPointUpdate(); //Update HP display per frame.
 
+        
+    }
+    void FixedUpdate()
+    {
         if (hitPoints == 0)
         {
             endState = true;
 
-            Debug.Log("PlayerDeathRegister"); //Note player death in console for now
+            Debug.Log("PlayerDeathRegister"); //Note player death in console for now   
+            //Makes Vibration on death.
+            MobileHapticFeedback.Prepare();
+            MobileHapticFeedback.PlayImpact(intensity: 0.6f, sharpness: 0.3f, durationSec: 0.3f);
 
+            MobileHapticFeedback.Stop();
             Time.timeScale = 0f; //Temp code
 
-            
+
         }
     }
 }

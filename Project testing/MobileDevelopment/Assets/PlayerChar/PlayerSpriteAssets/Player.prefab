@@ -199,6 +199,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   cam: {fileID: 0}
   rb: {fileID: 0}
+  playerHP: {fileID: 3989408763294701849}
 --- !u!114 &3989408763294701849
 MonoBehaviour:
   m_ObjectHideFlags: 0

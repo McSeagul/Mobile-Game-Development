@@ -9,13 +9,11 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement Speed Var")]
     public float moveSpeed = 4f;
     float width;
-    float height;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
-        width = (float)Screen.width / 2f;
-        height = (float)Screen.height / 2f; //Get screensize
+        width = (float)Screen.width / 2f; //Get screensize
         
     }
     void Start()

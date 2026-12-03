@@ -1,9 +1,11 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using tsyk5.MobileHapticFeedback;
 
 public class PlayerRules : MonoBehaviour
 {
+    //Private Camera handler. 
     private float xMin, xMax;
     float spriteSize;
     float spriteHeight;
@@ -17,9 +19,13 @@ public class PlayerRules : MonoBehaviour
 
 
     [Header("General Data")]
+    //Quick information collector.
     public SpriteRenderer sprite;
     public Camera cam;
     public Rigidbody2D rb;
+
+    [Header("HP Reference")]
+    public PlayerHP playerHP;
 
     private void Awake()
     {
@@ -61,17 +67,19 @@ public class PlayerRules : MonoBehaviour
         //Uses RB and is gravity scale dependant hence why it is in fixed update. 
         Vector2 correctedPlayerPosY = new Vector2(transform.position.x, transform.position.y + spriteHeight); //Creates transform pos account for player height.
         Vector3 pos = cam.WorldToViewportPoint(correctedPlayerPosY); //Corrected transform input into the viewport point, which then calculates whether or not the player is now completely offscreen.
+        
         if (pos.y < 0.0)
         {
             Debug.Log("PlayerLeftGameScope");
             //Reference endstatelevel in PlayerHP script
-
-            Time.timeScale = 0f; //TempTestCode out of player scope.
+            playerHP.hitPoints = 0; //Replaced timescale with reference to player hp to avoid repeating code.
         }
     }
     public void appliedForce()
     {
         rb.linearVelocityY = 0f;
         rb.AddForce(transform.up * forceApplied, ForceMode2D.Impulse); //Referenced through bouncepad scripts
+        MobileHapticFeedback.PlayImpact(ImpactStyle.Medium);
+        MobileHapticFeedback.PlaySelection();
     }
 }
