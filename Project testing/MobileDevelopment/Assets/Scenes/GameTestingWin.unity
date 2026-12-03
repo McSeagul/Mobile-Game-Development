@@ -2096,6 +2096,14 @@ PrefabInstance:
       propertyPath: m_Simulated
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7236621251967743400, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
+      propertyPath: m_Size.y
+      value: 0.37641156
+      objectReference: {fileID: 0}
+    - target: {fileID: 7236621251967743400, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.31949288
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

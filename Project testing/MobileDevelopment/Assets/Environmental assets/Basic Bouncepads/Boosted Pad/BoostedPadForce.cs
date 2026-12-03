@@ -14,11 +14,10 @@ public class BoostedPadForce : MonoBehaviour
         //sets player velocity to new float for naming convenience
         playerVelocity = RigidbodyGrabber.linearVelY;
     }
-
-    private void OnCollisionEnter2D(Collision2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         //checks collision with player and determines whether or not player is falling.
-        if (other.collider.CompareTag("Player") && playerVelocity <= 0f)
+        if (other.CompareTag("Player") && playerVelocity <= 0f)
         {
             RigidbodyGrabber.forceApplied = boostedForce; //Apply changes to force impulse before calling the function.
             RigidbodyGrabber.appliedForce();

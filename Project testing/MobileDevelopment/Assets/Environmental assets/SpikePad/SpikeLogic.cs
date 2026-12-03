@@ -11,6 +11,9 @@ public class SpikeLogic : MonoBehaviour
         if(other.collider.CompareTag("Player")) //We dont need to check if player is falling here unlike the bouncepads
         {
             HPUpdate.hitPoints--;
+
+            Destroy(this.gameObject); //Destroys spike barricade
+
         }
     }
     private void OnCollisionExit2D(Collision2D other)

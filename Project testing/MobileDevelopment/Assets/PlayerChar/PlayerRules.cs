@@ -70,7 +70,8 @@ public class PlayerRules : MonoBehaviour
         }
     }
     public void appliedForce()
-    { 
+    {
+        rb.linearVelocityY = 0f;
         rb.AddForce(transform.up * forceApplied, ForceMode2D.Impulse); //Referenced through bouncepad scripts
     }
 }
