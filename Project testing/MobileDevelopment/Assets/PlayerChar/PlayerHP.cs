@@ -15,6 +15,8 @@ public class PlayerHP : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f; //Temp code
+        endState = false;
         hitPoints = 3; //Set player health on spawn
         hitPointUpdate(); //Update set health on first frame
     }
@@ -38,6 +40,8 @@ public class PlayerHP : MonoBehaviour
             //Makes Vibration on death.
             MobileHapticFeedback.Prepare();
             MobileHapticFeedback.PlayImpact(intensity: 0.7f, sharpness: 0.3f, durationSec: 0.3f);
+            
+            
             Time.timeScale = 0f; //Temp code
 
 
