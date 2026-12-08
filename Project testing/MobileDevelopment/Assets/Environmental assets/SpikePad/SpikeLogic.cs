@@ -1,21 +1,29 @@
+using tsyk5.MobileHapticFeedback;
 using UnityEngine;
 
 public class SpikeLogic : MonoBehaviour
 {
     [Header("Reference Player HP_Script")]
     public PlayerHP HPUpdate; //Changes values in playerHP
-
-
-    private void OnCollisionEnter2D(Collision2D other) //searches for player contact
+    public PlayerRules playerRules;
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.collider.CompareTag("Player")) //We dont need to check if player is falling here unlike the bouncepads
+        if (other.CompareTag("Player")) //We dont need to check if player is falling here unlike the bouncepads
         {
             HPUpdate.hitPoints--;
+            playerRules.rb.linearVelocityY = 0;
+
+            Destroy(this.gameObject); //Destroys spike barricade
+            MobileHapticFeedback.PlayImpact(ImpactStyle.Heavy);
+            MobileHapticFeedback.PlaySelection();
+
         }
     }
-    private void OnCollisionExit2D(Collision2D other)
+
+
+    private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.collider.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             Destroy(this.gameObject); //Destroys spike barricade
         }

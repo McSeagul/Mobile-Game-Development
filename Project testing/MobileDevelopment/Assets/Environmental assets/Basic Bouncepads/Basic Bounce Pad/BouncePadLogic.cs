@@ -4,7 +4,7 @@ using UnityEngine;
 public class BouncePadLogic : MonoBehaviour
 {
     public PlayerRules RigidbodyGrabber; //Player rb input
-    public float bounceforce = 6f;
+    public float bounceForce = 6f;
 
     public float playerVelocity; //using an extra float variable for readability. It grabs the velocity from playerrules and sets it as a variable. 
     
@@ -15,12 +15,12 @@ public class BouncePadLogic : MonoBehaviour
         playerVelocity = RigidbodyGrabber.linearVelY;
     }
 
-    private void OnCollisionEnter2D(Collision2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         //checks collision with player and determines whether or not player is falling.
-        if (other.collider.CompareTag("Player") && playerVelocity <= 0f) 
+        if (other.CompareTag("Player") && playerVelocity <= 0f)
         {
-            RigidbodyGrabber.forceApplied = bounceforce; //Apply changes to force impulse before calling the function.
+            RigidbodyGrabber.forceApplied = bounceForce; //Apply changes to force impulse before calling the function.
             RigidbodyGrabber.appliedForce();
         }
     }
