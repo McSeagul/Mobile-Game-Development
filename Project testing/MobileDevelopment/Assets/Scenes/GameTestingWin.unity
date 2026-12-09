@@ -1313,6 +1313,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameOverHandler
   endGame: {fileID: 1480653463}
   gameOver: {fileID: 731264800}
+  sceneIndex: 0
 --- !u!1001 &1299792510
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2065,6 +2066,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1565509741}
     - target: {fileID: 3599208679825348604, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599208679825348604, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -2117,12 +2122,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7236621251967743400, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
+      propertyPath: m_Size.x
+      value: 0.75635695
+      objectReference: {fileID: 0}
+    - target: {fileID: 7236621251967743400, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
       propertyPath: m_Size.y
-      value: 1.0114241
+      value: 0.7821132
+      objectReference: {fileID: 0}
+    - target: {fileID: 7236621251967743400, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.05016172
       objectReference: {fileID: 0}
     - target: {fileID: 7236621251967743400, guid: abcad7ae9523e8f4e81d5946fcb01205, type: 3}
       propertyPath: m_Offset.y
-      value: -0.001986593
+      value: -0.1739698
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
