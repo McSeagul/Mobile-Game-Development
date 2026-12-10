@@ -16,7 +16,7 @@ public class GameOverHandler : MonoBehaviour
         sceneIndex = SceneManager.GetActiveScene().buildIndex;
         
     }
-    void FixedUpdate()
+    void Update()
     {
         if (endGame.endState)
             gameOver.SetActive(true);
