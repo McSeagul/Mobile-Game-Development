@@ -6,7 +6,6 @@ public class InGamePause : MonoBehaviour
     public GameObject pauseObj;
     public GameObject resumeObj;
     public GameObject pauseSlideObj;
-    bool isPaused = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
