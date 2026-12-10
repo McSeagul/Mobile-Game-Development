@@ -16,7 +16,7 @@ public class GameOverHandler : MonoBehaviour
         sceneIndex = SceneManager.GetActiveScene().buildIndex;
         
     }
-    void FixedUpdate()
+    void Update()
     {
         if (endGame.endState)
             gameOver.SetActive(true);
@@ -25,5 +25,9 @@ public class GameOverHandler : MonoBehaviour
     public void LevelReset()
     {
         SceneManager.LoadScene(sceneIndex); 
+    }
+    public void ReturnHome()
+    {
+        SceneManager.LoadScene(0);
     }
 }

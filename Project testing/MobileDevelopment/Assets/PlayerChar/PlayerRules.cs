@@ -79,7 +79,11 @@ public class PlayerRules : MonoBehaviour
     {
         rb.linearVelocityY = 0f;
         rb.AddForce(transform.up * forceApplied, ForceMode2D.Impulse); //Referenced through bouncepad scripts
-        MobileHapticFeedback.PlayImpact(ImpactStyle.Medium);
-        MobileHapticFeedback.PlaySelection();
+
+        if (PlayerPrefs.GetInt("VibrationState") == 1)
+        {
+            MobileHapticFeedback.PlayImpact(ImpactStyle.Medium);
+            MobileHapticFeedback.PlaySelection();
+        }
     }
 }
