@@ -5,6 +5,7 @@ public class GameOverHandler : MonoBehaviour
 {
 
     [Header("GameEnd Data")]
+    public InGamePause pauseButtonToggle;
     public PlayerHP endGame;
     public GameObject gameOver;
     public int sceneIndex;
@@ -19,7 +20,12 @@ public class GameOverHandler : MonoBehaviour
     void Update()
     {
         if (endGame.endState)
+        {
+            pauseButtonToggle.pauseObj.SetActive(false);
+            pauseButtonToggle.resumeObj.SetActive(false);
             gameOver.SetActive(true);
+        }
+            
     }
 
     public void LevelReset()
