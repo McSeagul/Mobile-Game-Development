@@ -36,11 +36,13 @@ public class PlayerHP : MonoBehaviour
         {
             endState = true;
 
-            Debug.Log("PlayerDeathRegister"); //Note player death in console for now   
-            //Makes Vibration on death.
-            MobileHapticFeedback.Prepare();
-            MobileHapticFeedback.PlayImpact(intensity: 0.7f, sharpness: 0.3f, durationSec: 0.3f);
-            
+            Debug.Log("PlayerDeath");
+
+            if (PlayerPrefs.GetInt("VibrationState") == 1)
+            {
+                MobileHapticFeedback.Prepare();
+                MobileHapticFeedback.PlayImpact(intensity: 0.7f, sharpness: 0.3f, durationSec: 0.3f);
+            }
             
             Time.timeScale = 0f; //Temp code
 

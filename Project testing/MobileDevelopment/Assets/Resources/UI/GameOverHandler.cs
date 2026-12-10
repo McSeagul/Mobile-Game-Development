@@ -26,4 +26,8 @@ public class GameOverHandler : MonoBehaviour
     {
         SceneManager.LoadScene(sceneIndex); 
     }
+    public void ReturnHome()
+    {
+        SceneManager.LoadScene(0);
+    }
 }
