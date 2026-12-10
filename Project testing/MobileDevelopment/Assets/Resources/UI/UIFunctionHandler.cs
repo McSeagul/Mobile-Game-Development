@@ -44,6 +44,11 @@ public class UIFunctionHandler : MonoBehaviour
     {
         LevelSelectObj.SetActive(true);
         TitleCardObj.SetActive(false);
+        if (PlayerPrefs.GetInt("VibrationState") == 1)
+        {
+            MobileHapticFeedback.PlayImpact(ImpactStyle.Medium);
+            MobileHapticFeedback.PlaySelection();
+        }
     }
     public void ToSettings()
     {
