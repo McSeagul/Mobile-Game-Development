@@ -2,14 +2,13 @@ using UnityEngine;
 
 public class PlayerSavedData : MonoBehaviour
 {
-    [Header("PlayerPrefs String")]
+    [Header("Player Config")]
     public string prefSetting = "";
     void Start()
     {
         if(!PlayerPrefs.HasKey("VibrationState"))
-        {
             PlayerPrefs.SetInt("VibrationState", 1);
-        }
+        
     }
     public void SettingsToggler()
     {
